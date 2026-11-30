@@ -18,7 +18,7 @@ export function useNavigation() {
     const sidebarLinks = [
         { href: '/admin', key: 'dashboard', icon: 'dashboard', requiredRole: null },
         { href: '/admin/Agenda', key: 'agenda', icon: 'calendar', requiredRole: null },
-        { href: '/admin/Information', key: 'information', icon: 'information', requiredRole: null },
+        // { href: '/admin/Information', key: 'information', icon: 'information', requiredRole: null },
         { href: '/admin/Users', key: 'users', icon: 'users', requiredRole: 'admin' },
         { href: '/admin/Components', key: 'components', icon: 'components', requiredRole: 'admin' },
     ]

@@ -528,10 +528,10 @@ onUnmounted(() => {
 
     }
     .musicnote3 {
-        margin-top: 1050px;
+        margin-top: 1750px;
     }
     .musicnote2 {
-        margin-top: -700px;
+        margin-top: -100px;
     }
     .content {
         @apply w-[80vw] ml-[10vw] mr-[10vw];

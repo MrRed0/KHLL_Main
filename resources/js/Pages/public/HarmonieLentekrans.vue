@@ -38,7 +38,7 @@
         <!-- Eerste sectie met blob -->
         <div class="blob">
             <div class="blob1">
-                <svg v-if="windowWidth <= 768" width="1062" height="1532" viewBox="0 0 1062 1532" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg v-if="windowWidth < 1024" width="1062" height="1532" viewBox="0 0 1062 1532" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         ref="blobPath"
                         :d="currentBlobM1"
@@ -265,15 +265,13 @@ onUnmounted(() => {
 .backgroundMusicNotes {
     position: absolute;
     width: 99vw;
-    min-height: 100vh;
-    overflow: hidden;
 }
 
 .musicnote1 {
-    margin-left: 600px;
+    margin-left: 650px;
     margin-top: 700px;
-    overflow: hidden;
     transform: rotate(-15deg);
+
 }
 
 /* ============================================
@@ -302,6 +300,20 @@ onUnmounted(() => {
         height: 800px;
     }
 }
+@media (max-width: 1440px) {
+    .musicnote1{
+        scale: 1.0;
+        margin-top: 700px;
+        transform: rotate(10deg);
+        margin-left: 650px;
+
+
+
+    }
+    .backgroundMusicNotes{
+        height: 1000px  ;
+    }
+}
 
 @media (max-width: 1150px) {
     .content2 {
@@ -316,9 +328,7 @@ onUnmounted(() => {
         height: 1200px;
         width: 130%;
     }
-    .musicnote1 {
-        margin-top: 1300px;
-    }
+
 }
 
 @media (max-width: 1100px) {

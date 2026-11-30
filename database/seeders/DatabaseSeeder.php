@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         AgendaItem::factory(50)->create();
             $this->call([
                 AdminUserSeeder::class,
+                AgendaItemSeeder::class,
             ]);
     }
 }

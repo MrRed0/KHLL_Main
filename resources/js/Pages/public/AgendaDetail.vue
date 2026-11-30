@@ -166,6 +166,7 @@ const formatFullDate = (dateString) => {
 const formatTime = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
+    date.setTime(date.getTime() - 1 * 60 * 60 * 1000)
     const locale = currentLocale.value === 'en' ? 'en-US' : 'nl-NL'
     return date.toLocaleTimeString(locale, {
         hour: '2-digit',

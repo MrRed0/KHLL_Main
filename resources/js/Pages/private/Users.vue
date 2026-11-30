@@ -459,6 +459,10 @@ onMounted(() => {
 /* ============================================
    Users Page Container
    ============================================ */
+
+p{
+    font-size: 0.9rem !important;
+}
 .users-page {
     min-height: 100vh;
     background-color: var(--background);
