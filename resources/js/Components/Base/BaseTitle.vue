@@ -127,7 +127,6 @@ const textClasses = computed(() => {
 }
 
 .base-title--right {
-    direction: rtl;
     text-align: right;
 }
 
