@@ -204,6 +204,7 @@ onUnmounted(() => {
     flex-direction: column;
     gap: 10px;
     margin-right: 2rem;
+    padding-left: 32px;
 }
 
 .itemsContent2 p {
@@ -262,15 +263,26 @@ onUnmounted(() => {
 /* ============================================
    MUZIEKNOTEN ACHTERGROND
    ============================================ */
+.bg-background {
+    position: relative;
+}
+
 .backgroundMusicNotes {
     position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
     width: 99vw;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .musicnote1 {
-    margin-left: 650px;
-    margin-top: 700px;
-    transform: rotate(-15deg);
+    position: absolute;
+    left: 350px;
+    bottom: -200px;       /* vaste afstand van de onderkant van de pagina */
+    transform: rotate(-10deg);
+    transform-origin: bottom center;
 
 }
 
@@ -280,19 +292,9 @@ onUnmounted(() => {
 
 
 /* Desktop Large */
-@media (min-width: 2300px) {
 
-    .musicnote1{
-        scale: 1.8;
-    }
-}
 
-@media (min-width: 2250px) and (max-width: 2299px) {
 
-    .musicnote1{
-        scale: 1.6;
-    }
-}
 
 @media (min-width: 2100px) {
     .blob1{
@@ -301,18 +303,8 @@ onUnmounted(() => {
     }
 }
 @media (max-width: 1440px) {
-    .musicnote1{
-        scale: 1.0;
-        margin-top: 700px;
-        transform: rotate(10deg);
-        margin-left: 650px;
 
 
-
-    }
-    .backgroundMusicNotes{
-        height: 1000px  ;
-    }
 }
 
 @media (max-width: 1150px) {
@@ -320,14 +312,29 @@ onUnmounted(() => {
         width: 90%;
         margin-top: 250px;
     }
+    .musicnote1{
+        left: -100px;
+    }
 }
+@media (max-width: 1024px) {
 
+
+    .itemsContent2{
+        padding-left: 24px;
+    }
+    .musicnote1{
+        scale: 1;
+    }
+
+
+}
 @media (max-width: 1023px) {
 
     .blob1{
         height: 1200px;
         width: 130%;
     }
+
 
 }
 
@@ -345,10 +352,22 @@ onUnmounted(() => {
     }
 
 }
+@media (max-width: 768px) {
+    .musicnote1{
+        bottom: -50px;
+    }
+    .content2{
+        margin-top: 200px;
+    }
+
+}
 @media (max-width: 640px) {
     .blob1{
         height: 1030px;
         top: 67%;
+    }
+    .itemsContent2{
+        padding-left: 16px;
     }
 
 }
@@ -360,9 +379,7 @@ onUnmounted(() => {
     .contentpage {
         width: 90vw;
     }
-    .musicnote1 {
-        margin-top: 1500px;
-    }
+
 }
 
 

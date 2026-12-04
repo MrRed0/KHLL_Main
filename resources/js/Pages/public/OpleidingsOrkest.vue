@@ -361,25 +361,36 @@ onUnmounted(() => {
 /* ============================================
    MUZIEKNOTEN ACHTERGROND
    ============================================ */
+.bg-background {
+    position: relative;
+}
+
 .backgroundMusicNotes {
     position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
     width: 99vw;
-    min-height: 100vh;
-    height: 3300px;
     overflow: hidden;
+    pointer-events: none;
 }
 
 .musicnote1 {
+    position: absolute;
+    left: 0;
+    top: 400px;       /* vaste afstand van de onderkant van de pagina */
     width: 1440px;
-    margin-top: 600px;
     scale: 1.3;
+    transform-origin: bottom center;
 }
 
 .musicnote2 {
+    position: absolute;
+    left: -100px;
+    bottom: -1000px;       /* vaste afstand van de onderkant van de pagina */
     width: 1440px;
-    margin-top: -700px;
-    margin-left: -100px;
     scale: 1.3;
+    transform-origin: bottom center;
 }
 
 /* ============================================
@@ -404,19 +415,15 @@ onUnmounted(() => {
     .musicnote1{
         scale: 2;
     }
-    .musicnote2{
+    .musicnote1{
         scale: 2;
+        top: 1500px ;
     }
     .blob2{
         top: 35%;
     }
 }
-@media (min-width: 2150px) {
-    .musicnote1{
-        margin-left: 10px;
-    }
 
-}
 
 @media (max-width: 1200px) {
     .content1 {
@@ -444,6 +451,9 @@ onUnmounted(() => {
     }
     .blob2{
         top: 60%;
+    }
+    .musicnote1{
+        top: 950px;
     }
 
 }
@@ -511,6 +521,12 @@ onUnmounted(() => {
         width: 90%;
     }
 }
+@media (max-width: 425px) {
+
+    .spacer2 {
+        height: 120px;
+    }
+}
 @media (max-width: 375px) {
 
     .spacer2{
@@ -523,6 +539,9 @@ onUnmounted(() => {
     .blob1{
         height: 850px;
         top: 64%;
+    }
+    .spacer2 {
+        height: 180px;
     }
 }
 

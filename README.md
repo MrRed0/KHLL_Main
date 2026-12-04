@@ -19,7 +19,7 @@
 
 ### Backend
 - **Laravel** (PHP 8.1+) – Robuust framework voor de API en admin backend.
-- **MySQL** / **SQLite** – Database voor evenementen en gebruikersgegevens.
+- **SQLite** – Database voor evenementen en gebruikersgegevens (geen XAMPP/MySQL meer nodig).
 - **Laravel Sanctum** – Authenticatie en API token beheer.
 
 ### Frontend
@@ -39,7 +39,7 @@
 - PHP >= 8.3
 - Composer
 - Node.js & NPM
-- MySQL of SQLite
+- SQLite (PHP-extensie `pdo_sqlite` en `sqlite3`)
 - (Optioneel) Flutter SDK voor de mobiele app
 
 ### Stappen
@@ -64,7 +64,8 @@
    extension_dir="ext"
     extension=gd
     extension=mbstring
-    extension=pdo_mysql
+    extension=pdo_sqlite
+    extension=sqlite3
    ```
 
 2. **Backend installeren**
@@ -77,7 +78,12 @@
    ```
 
 3. **Database configureren**
-    - Pas de `.env` bestand aan met je database gegevens.
+    - Maak het databasebestand aan (leeg bestand): `database/database.sqlite`
+      ```bash
+      # Windows PowerShell
+      New-Item -ItemType File -Path database/database.sqlite -Force
+      ```
+    - Controleer in de `.env` dat `DB_CONNECTION=sqlite` staat.
     - Voer migraties en seeders uit:
       ```bash
       php artisan migrate --seed
