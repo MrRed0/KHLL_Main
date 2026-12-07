@@ -3,7 +3,7 @@
         <!-- Image -->
         <div class="harmony-journey__grid">
             <div class="harmony-journey__image-wrapper">
-                <img :src="imageSrc" :alt="imageAlt" class="harmony-journey__image" />
+                <img :src="imageSrc" :alt="imageAlt" loading="lazy" decoding="async" class="harmony-journey__image" />
             </div>
         </div>
 

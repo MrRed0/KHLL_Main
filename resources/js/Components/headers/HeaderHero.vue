@@ -24,6 +24,8 @@
                             class="header-hero__image"
                             :src="imageSrc"
                             :alt="imageAlt"
+                            fetchpriority="high"
+                            decoding="async"
                         >
                     </div>
                 </div>
