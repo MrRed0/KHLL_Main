@@ -1,0 +1,19 @@
+# Wordt NIET geüpload en NIET verwijderd op de server.
+# Alles wat op de server blijft bestaan tussen deploys (data, uploads, .env) moet hier staan.
+/.git
+/.github
+/.idea
+/.claude
+/.postman
+/postman
+/node_modules
+/tests
+/deploy
+/.env
+/.env.*
+/storage
+/database/database.sqlite
+/public/hot
+/public/storage
+/CODEBASE_ANALYSIS.md
+*.log

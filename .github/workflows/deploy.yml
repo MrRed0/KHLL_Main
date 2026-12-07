@@ -1,0 +1,70 @@
+# Automatische deploy naar TransIP webhosting.
+#   push naar master  -> live site    (pad uit secret PROD_PATH)
+#   push naar develop -> staging site (pad uit secret STAGING_PATH)
+# Benodigde repository secrets: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, PROD_PATH, STAGING_PATH
+# Optionele repository variable: PHP_BIN (standaard "php")
+
+name: Deploy
+
+on:
+  push:
+    branches: [master, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref_name == 'master' || github.ref_name == 'develop'
+    runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
+      APP_PATH: ${{ github.ref_name == 'master' && secrets.PROD_PATH || secrets.STAGING_PATH }}
+      PHP_BIN: ${{ vars.PHP_BIN || 'php' }}
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: PHP installeren
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sqlite3, gd, fileinfo, zip
+          tools: composer:v2
+
+      - name: Composer dependencies (zonder dev)
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: Node installeren
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Frontend bouwen
+        run: |
+          npm ci
+          npm run build
+
+      - name: SSH instellen
+        run: |
+          if [ -z "$APP_PATH" ]; then echo "::error::Secret PROD_PATH / STAGING_PATH ontbreekt"; exit 1; fi
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Bestanden uploaden (${{ env.TARGET }})
+        run: |
+          rsync -az --delete \
+            --exclude-from=deploy/rsync-exclude.txt \
+            -e "ssh -i ~/.ssh/id_deploy" \
+            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$APP_PATH/"
+
+      - name: Laravel afronden op server
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "APP_PATH='$APP_PATH' PHP_BIN='$PHP_BIN' bash -s" < deploy/remote.sh
