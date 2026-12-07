@@ -77,8 +77,13 @@
                 <div class="site-footer__copyright">
                     {{ footerCopy }}
                 </div>
-                <div class="site-footer__version">
-                    {{ versionLabel }}: 1.0.0
+                <div class="site-footer__bottom-right">
+                    <Link :href="adminHref" class="site-footer__admin-link">
+                        {{ adminLabel }}
+                    </Link>
+                    <div class="site-footer__version">
+                        {{ versionLabel }}: 1.0.0
+                    </div>
                 </div>
             </div>
         </div>
@@ -86,7 +91,7 @@
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3'
+import { Link, usePage } from '@inertiajs/vue3'
 import { computed } from 'vue'
 import { useTranslations } from '@/composables/useTranslations.js'
 import { useNavigation } from '@/composables/useNavigation.js'
@@ -120,6 +125,14 @@ const legalLabel = computed(() => t.value?.footer?.legal_section)
 const pagesLabel = computed(() => t.value?.footer?.pages_section)
 const makerLabel = computed(() => t.value?.footer?.made_by)
 const versionLabel = computed(() => t.value?.footer?.version)
+
+// Admin link: naar dashboard als ingelogd, anders naar login
+const page = usePage()
+const isLoggedIn = computed(() => !!page.props.auth?.user)
+const adminHref = computed(() => (isLoggedIn.value ? '/admin' : '/login'))
+const adminLabel = computed(() =>
+    isLoggedIn.value ? t.value?.footer?.admin_panel : t.value?.footer?.admin_login
+)
 </script>
 
 
@@ -281,6 +294,27 @@ const versionLabel = computed(() => t.value?.footer?.version)
 .site-footer__version {
     color: var(--text-muted);
     font-size: 0.875rem;
+}
+
+.site-footer__bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.site-footer__admin-link {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(234, 183, 81, 0.3);
+    border-radius: 9999px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-footer__admin-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
 }
 
 /* ============================================

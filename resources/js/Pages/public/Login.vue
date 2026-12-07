@@ -201,6 +201,8 @@ const handleLogin = async () => {
     margin-bottom: 1.5rem;
 }
 
+
+
 @media (min-width: 640px) {
     .login-header {
         margin-bottom: 2rem;
@@ -409,6 +411,11 @@ const handleLogin = async () => {
     margin-top: 200px;
     scale: 1.8;
 
+}
+@media (min-width: 2000px) {
+    .musicnote1{
+        scale: 2.2;
+    }
 }
 
 
