@@ -132,6 +132,7 @@
 import { ref, onMounted } from 'vue'
 import MainLayout from '@/Layouts/MainLayout.vue'
 import { useTranslations } from '@/composables/useTranslations'
+import { APP_TIMEZONE } from '@/utils/timezone'
 
 // Options
 defineOptions({
@@ -159,18 +160,19 @@ const formatFullDate = (dateString) => {
     return date.toLocaleDateString(locale, {
         year: 'numeric',
         month: 'long',
-        day: 'numeric'
+        day: 'numeric',
+        timeZone: APP_TIMEZONE
     })
 }
 
 const formatTime = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
-    date.setTime(date.getTime() - 1 * 60 * 60 * 1000)
     const locale = currentLocale.value === 'en' ? 'en-US' : 'nl-NL'
     return date.toLocaleTimeString(locale, {
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: APP_TIMEZONE
     })
 }
 
@@ -222,7 +224,6 @@ const fetchAgendaItem = async (id) => {
                 error.value = t.value?.agenda?.detail?.notAvailable || 'Dit agenda item is niet beschikbaar'
             } else if (item.published_at) {
                 const publishDate = new Date(item.published_at)
-                publishDate.setTime(publishDate.getTime() - 2 * 60 * 60 * 1000)
                 const now = new Date()
 
                 if (publishDate > now) {

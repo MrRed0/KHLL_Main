@@ -121,6 +121,7 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import AdminLayout from "@/Layouts/AdminLayout.vue"
 import axios from 'axios'
+import { APP_TIMEZONE } from '@/utils/timezone'
 
 defineOptions({
     layout: AdminLayout
@@ -216,7 +217,8 @@ const formatEventDate = (dateString) => {
         month: 'long',
         year: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: APP_TIMEZONE
     })
 }
 

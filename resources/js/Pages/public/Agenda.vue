@@ -150,6 +150,7 @@ import { ref, onMounted, computed } from 'vue'
 import MainLayout from '@/Layouts/MainLayout.vue'
 import HeaderHeroBgImage from "@/Components/headers/HeaderHero_bg_image.vue"
 import { useTranslations } from '@/composables/useTranslations'
+import { APP_TIMEZONE } from '@/utils/timezone'
 
 defineOptions({
     layout: MainLayout
@@ -173,21 +174,19 @@ const categories = computed(() => [
 const formatDay = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
-    return date.getDate()
+    return date.toLocaleDateString('nl-NL', { day: 'numeric', timeZone: APP_TIMEZONE })
 }
 
 const formatMonth = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
-    return date.toLocaleDateString('nl-NL', { month: 'short' }).replace('.', '')
+    return date.toLocaleDateString('nl-NL', { month: 'short', timeZone: APP_TIMEZONE }).replace('.', '')
 }
 
 const formatTime = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
-    date.setTime(date.getTime() - 1 * 60 * 60 * 1000)
-
-    return date.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })
+    return date.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: APP_TIMEZONE })
 }
 
 // Categorie kleuren op basis van categoryKey
@@ -238,7 +237,6 @@ const filterAndSortItems = () => {
         // Check publicatiedatum
         if (item.published_at) {
             const publishDate = new Date(item.published_at)
-            publishDate.setTime(publishDate.getTime() - 1 * 60 * 60 * 1000)
             if (publishDate > now) return false
         }
 

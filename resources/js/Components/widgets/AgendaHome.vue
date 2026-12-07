@@ -80,6 +80,7 @@ import {computed, defineProps, onMounted, ref} from 'vue'
 import BaseTitle from '@/Components/Base/BaseTitle.vue'
 import BaseButton from '@/Components/Base/BaseButton.vue'
 import {useTranslations} from '@/composables/useTranslations'
+import {APP_TIMEZONE} from '@/utils/timezone'
 
 // ============================================
 // Props
@@ -142,7 +143,8 @@ const formatDate = (dateString) => {
     return date.toLocaleDateString('nl-NL', {
         year: 'numeric',
         month: 'long',
-        day: 'numeric'
+        day: 'numeric',
+        timeZone: APP_TIMEZONE
     })
 }
 
@@ -151,7 +153,8 @@ const formatTime = (dateString) => {
     const date = new Date(dateString)
     return date.toLocaleTimeString('nl-NL', {
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: APP_TIMEZONE
     })
 }
 
@@ -172,7 +175,6 @@ const getPublishedItems = (items) => {
         if (item.status !== 'published') return false
         if (item.published_at) {
             const publishDate = new Date(item.published_at)
-            publishDate.setTime(publishDate.getTime() - 1 * 60 * 60 * 1000)
             if (publishDate > now) return false
         }
         return true

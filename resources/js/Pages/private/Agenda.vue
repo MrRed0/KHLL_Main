@@ -304,6 +304,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useAgenda } from '@/composables/useAgenda'
 import AdminLayout from "@/Layouts/AdminLayout.vue"
 import axios from 'axios'
+import { APP_TIMEZONE } from '@/utils/timezone'
 
 defineOptions({
     layout: AdminLayout
@@ -407,7 +408,6 @@ const isItemVisible = (item) => {
     if (!item.published_at) return true
     const now = new Date()
     const publishDate = new Date(item.published_at)
-    publishDate.setTime(publishDate.getTime() - 1 * 60 * 60 * 1000)
     return publishDate <= now
 }
 
@@ -487,20 +487,20 @@ const formatDate = (dateString) => {
         month: 'long',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: APP_TIMEZONE
     })
 }
 
 const formatDateShort = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
-    date.setTime(date.getTime() - 1 * 60 * 60 * 1000)
-
     return date.toLocaleDateString('nl-NL', {
         day: 'numeric',
         month: 'short',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: APP_TIMEZONE
     })
 }
 

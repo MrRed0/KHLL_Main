@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DisplayTimezoneDateTime;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -25,9 +26,9 @@ class AgendaItem extends Model
     ];
 
     protected $casts = [
-        'start_date' => 'datetime',
-        'end_date' => 'datetime',
-        'published_at' => 'datetime',
+        'start_date' => DisplayTimezoneDateTime::class,
+        'end_date' => DisplayTimezoneDateTime::class,
+        'published_at' => DisplayTimezoneDateTime::class,
         'additional_data' => 'array'
     ];
 

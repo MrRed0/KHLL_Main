@@ -475,7 +475,7 @@ onUnmounted(() => {
         margin-top: 100px;
     }
     .musicnote3 {
-        scale: 1.7;
+        scale: 2;
         margin-top: 300px;
     }
 }
@@ -491,8 +491,9 @@ onUnmounted(() => {
         margin-left: 400px;
     }
     .musicnote3 {
-        scale: 1.8;
-        margin-top: 400px;
+        scale: 2.3;
+
+        margin-top: 500px;
     }
 }
 

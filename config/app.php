@@ -69,6 +69,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Display Timezone
+    |--------------------------------------------------------------------------
+    |
+    | Datums worden in de database altijd in UTC opgeslagen (zie "timezone").
+    | Deze tijdzone wordt gebruikt om invoer van gebruikers (bijv. een
+    | datetime-local veld zonder offset) te interpreteren en om datums
+    | met de juiste offset terug te sturen naar de frontend.
+    |
+    */
+
+    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Europe/Amsterdam'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |

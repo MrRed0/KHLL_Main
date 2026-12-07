@@ -20,10 +20,10 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        AgendaItem::factory(50)->create();
+        //AgendaItem::factory(50)->create();
             $this->call([
                 AdminUserSeeder::class,
-                AgendaItemSeeder::class,
+                //AgendaItemSeeder::class,
             ]);
     }
 }

@@ -72,11 +72,11 @@ class AgendaController extends Controller
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'start_date' => 'required|string',
-            'end_date' => 'nullable|string',
+            'start_date' => 'required|date',
+            'end_date' => 'nullable|date',
             'location' => 'nullable|string|max:255',
             'status' => 'required|in:concept,published,cancelled',
-            'published_at' => 'nullable|string',
+            'published_at' => 'nullable|date',
             'categoryKey' => 'required|string|in:lol,khll,activiteiten',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
@@ -126,11 +126,11 @@ class AgendaController extends Controller
             $validator = Validator::make($request->all(), [
                 'title' => 'nullable|string|max:255',
                 'description' => 'nullable|string',
-                'start_date' => 'nullable|string',
-                'end_date' => 'nullable|string',
+                'start_date' => 'nullable|date',
+                'end_date' => 'nullable|date',
                 'location' => 'nullable|string|max:255',
                 'status' => 'nullable|in:concept,published,cancelled',
-                'published_at' => 'nullable|string',
+                'published_at' => 'nullable|date',
                 'categoryKey' => 'nullable|string|in:lol,khll,activiteiten',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
             ]);
