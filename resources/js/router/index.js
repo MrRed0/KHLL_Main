@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Dashboard from '../pages/Dashboard.vue'
-import Components from '../Pages/Components.vue'
+import Dashboard from '../Pages/private/Dashboard.vue'
+import Components from '../Pages/private/Components.vue'
 
 const routes = [
     { path: '/', component: Dashboard },

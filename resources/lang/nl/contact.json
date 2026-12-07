@@ -1,0 +1,43 @@
+{
+    "form": {
+        "title": "Stuur ons een bericht",
+        "name": "Naam",
+        "namePlaceholder": "Uw volledige naam",
+        "email": "Email",
+        "emailPlaceholder": "uw.email@voorbeeld.nl",
+        "phone": "Telefoonnummer (optioneel)",
+        "addressLable": "Postadres",
+        "phonePlaceholder": "06 12345678",
+        "subject": "Onderwerp",
+        "subjectPlaceholder": "Wat is uw vraag?",
+        "message": "Bericht",
+        "messagePlaceholder": "Vertel ons meer...",
+        "submitButton": "Bericht Verzenden"
+    },
+    "contactInfo": {
+        "title": "Contactgegevens",
+        "email": "secretariaat.khl@gmail.com",
+        "phone": "M. van Bommel - Meuwissen",
+        "address": "Jo Calsstraat 46, 6049 HW, Herten",
+        "boardTitle": "Bestuur",
+        "facebook": "https://www.facebook.com/harmonielentekrans/?locale=nl_NL",
+        "followUs": "Volg Ons",
+        "board": [
+            {
+                "name": "Paul Reijnders",
+                "title": "Voorzitter",
+                "email": "ppgmreijnders@gmail.com"
+            },
+            {
+                "name": "Mariët van Bommel - Meuwissen",
+                "title": "Secretariaat",
+                "email": "secretariaat.khl@gmail.com"
+            },
+            {
+                "name": "Sjoerd Lousberg",
+                "title": "Penningmeester",
+                "email": "penningmeester.khl@gmail.com"
+            }
+        ]
+    }
+}

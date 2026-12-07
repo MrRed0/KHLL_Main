@@ -1,0 +1,18 @@
+{
+    "title": "Koninklijke Harmonie Lentekrans",
+    "home": "Home",
+    "Harmonielentekrans": "Harmonie Lentekrans",
+    "Opleidingsorkest": "Opleidings Orkest",
+    "contact": "Contact",
+    "admin": {
+        "dashboard": "Dashboard",
+        "agenda": "Agenda ",
+        "information": "Informatie ",
+        "users": "Gebruikers"
+    },
+    "dashboard": "Dashboard",
+    "components": "Componenten",
+    "language": "Taal",
+    "dutch": "Nederlands",
+    "english": "English"
+}

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AgendaItem;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -19,5 +20,10 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        //AgendaItem::factory(50)->create();
+            $this->call([
+                AdminUserSeeder::class,
+                //AgendaItemSeeder::class,
+            ]);
     }
 }

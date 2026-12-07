@@ -19,7 +19,7 @@
 
 ### Backend
 - **Laravel** (PHP 8.1+) – Robuust framework voor de API en admin backend.
-- **MySQL** / **SQLite** – Database voor evenementen en gebruikersgegevens.
+- **SQLite** – Database voor evenementen en gebruikersgegevens (geen XAMPP/MySQL meer nodig).
 - **Laravel Sanctum** – Authenticatie en API token beheer.
 
 ### Frontend
@@ -36,10 +36,10 @@
 ## 🚀 Installatie
 
 ### Vereisten
-- PHP >= 8.1
+- PHP >= 8.3
 - Composer
 - Node.js & NPM
-- MySQL of SQLite
+- SQLite (PHP-extensie `pdo_sqlite` en `sqlite3`)
 - (Optioneel) Flutter SDK voor de mobiele app
 
 ### Stappen
@@ -49,16 +49,41 @@
    git clone https://github.com/jouw-gebruiker/agenda-beheer.git
    cd agenda-beheer
    ```
+2. **php.ini aanpassingen**
+   ```bash
+    # Vereist voor Composer (snellere downloads)
+    extension=curl
+    # Vereist voor League/Flysystem (bestandssysteem)
+    extension=fileinfo
+    # Vereist voor Composer (uitpakken van zip-bestanden)
+    extension=zip
+    # Vereist voor beveiligde verbindingen (SSL/TLS)
+    extension=openssl
+   
+    # Overig
+   extension_dir="ext"
+    extension=gd
+    extension=mbstring
+    extension=pdo_sqlite
+    extension=sqlite3
+   ```
 
 2. **Backend installeren**
    ```bash
-   composer install
+   #verwijder de vendor map en composer.lock als je een bestaande installatie hebt
+   #verwijder php.ini-production file
+   composer install --prefer-dist --ignore-platform-req=php
    cp .env.example .env
    php artisan key:generate
    ```
 
 3. **Database configureren**
-    - Pas de `.env` bestand aan met je database gegevens.
+    - Maak het databasebestand aan (leeg bestand): `database/database.sqlite`
+      ```bash
+      # Windows PowerShell
+      New-Item -ItemType File -Path database/database.sqlite -Force
+      ```
+    - Controleer in de `.env` dat `DB_CONNECTION=sqlite` staat.
     - Voer migraties en seeders uit:
       ```bash
       php artisan migrate --seed
