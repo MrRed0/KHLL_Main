@@ -10,6 +10,8 @@
                 <img
                     :src="currentImage.src"
                     :alt="currentImage.alt"
+                    loading="lazy"
+                    decoding="async"
                     class="carousel-widget__image"
                 />
                 <p v-if="currentImage.caption" class="carousel-widget__caption" :class="{ 'carousel-widget__caption--light': light }">

@@ -7,8 +7,9 @@ import intersect from './directives/intersect'  // Voeg deze import toe
 
 createInertiaApp({
     resolve: (name) => {
-        const pages = import.meta.glob('./Pages/**/*.vue', { eager: true })
-        return pages[`./Pages/${name}.vue`]
+        // Lazy: elke pagina wordt pas geladen als je ernaartoe gaat (kleinere eerste download)
+        const pages = import.meta.glob('./Pages/**/*.vue')
+        return pages[`./Pages/${name}.vue`]()
     },
     setup({ el, App, props, plugin }) {
         const app = createApp({ render: () => h(App, props) })
