@@ -95,11 +95,11 @@
                 <div class="admin-sidebar__user-info">
                     <div class="admin-sidebar__user-avatar">
                         <span class="admin-sidebar__user-initial">
-                            {{ currentUser?.name?.charAt(0) || 'A' }}
+                            {{ currentUser?.username?.charAt(0) || 'A' }}
                         </span>
                     </div>
                     <div class="admin-sidebar__user-details">
-                        <p class="admin-sidebar__user-name">{{ currentUser?.name || 'Admin' }}</p>
+                        <p class="admin-sidebar__user-name">{{ currentUser?.username || 'Admin' }}</p>
                         <p class="admin-sidebar__user-role">{{ currentUser?.role === 'admin' ? 'Administrator' : 'Gebruiker' }}</p>
                     </div>
                 </div>
@@ -109,7 +109,7 @@
             <div v-show="!isMobile && isCollapsed" class="admin-sidebar__footer-collapsed">
                 <div class="admin-sidebar__user-avatar--compact">
                     <span class="admin-sidebar__user-initial--compact">
-                        {{ currentUser?.name?.charAt(0) || 'A' }}
+                        {{ currentUser?.username?.charAt(0) || 'A' }}
                     </span>
                 </div>
             </div>

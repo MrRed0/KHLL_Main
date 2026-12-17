@@ -261,7 +261,6 @@ p{
 }
 .dashboard {
     min-height: 100vh;
-    background: linear-gradient(135deg, var(--background) 0%, rgba(234, 183, 81, 0.05) 100%);
 }
 
 .dashboard-container {

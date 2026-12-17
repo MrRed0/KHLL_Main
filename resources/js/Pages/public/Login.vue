@@ -49,12 +49,13 @@
             <!-- Login Form -->
             <form @submit.prevent="handleLogin" class="login-form">
                 <div class="form-group">
-                    <label class="form-label">Email</label>
+                    <label class="form-label">Gebruikersnaam</label>
                     <input
-                        v-model="form.email"
-                        type="email"
+                        v-model="form.username"
+                        type="text"
+                        autocomplete="username"
                         required
-                        placeholder="voorbeeld@khll.nl"
+                        placeholder="Voer uw gebruikersnaam in"
                         class="form-input"
                     />
                 </div>
@@ -107,7 +108,7 @@ import axios from 'axios'
 // Reactive State
 // ============================================
 const form = ref({
-    email: '',
+    username: '',
     password: ''
 })
 const loading = ref(false)
@@ -124,7 +125,7 @@ const handleLogin = async () => {
 
     try {
         const response = await axios.post('/api/login', {
-            email: form.value.email,
+            username: form.value.username,
             password: form.value.password
         })
 

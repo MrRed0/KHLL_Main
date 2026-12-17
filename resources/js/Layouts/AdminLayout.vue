@@ -99,7 +99,7 @@ onUnmounted(() => {
                 <div class="bg-background-light border-b border-primary border-opacity-20 px-4 sm:px-6 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <p class="text-text-light text-sm sm:text-base">
-                            Welkom, <span class="font-semibold">{{ user?.name || 'Admin' }}</span>
+                            Welkom, <span class="font-semibold">{{ user?.username || 'Admin' }}</span>
                         </p>
                         <span v-if="isAdmin" class="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full">
                             Admin
@@ -114,7 +114,7 @@ onUnmounted(() => {
                         <div class="md:hidden flex items-center gap-2">
                             <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
                                 <span class="text-primary text-sm font-bold">
-                                    {{ user?.name?.charAt(0) || 'A' }}
+                                    {{ user?.username?.charAt(0) || 'A' }}
                                 </span>
                             </div>
                         </div>

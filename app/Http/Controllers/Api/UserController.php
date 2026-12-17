@@ -32,8 +32,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'username' => 'required|string|max:255|unique:users,username',
             'password' => 'required|string|min:6', // Alleen minimale lengte, geen regex
             'role' => 'required|in:admin,user',
         ]);
@@ -48,8 +47,7 @@ class UserController extends Controller
 
         try {
             $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
+                'username' => $request->username,
                 'password' => Hash::make($request->password),
                 'role' => $request->role,
             ]);
@@ -72,8 +70,7 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         $rules = [
-            'name' => 'sometimes|string|max:255',
-            'email' => ['sometimes', 'email', Rule::unique('users')->ignore($user->id)],
+            'username' => ['sometimes', 'string', 'max:255', Rule::unique('users')->ignore($user->id)],
             'role' => 'sometimes|in:admin,user',
         ];
 
@@ -93,11 +90,8 @@ class UserController extends Controller
         }
 
         try {
-            if ($request->has('name')) {
-                $user->name = $request->name;
-            }
-            if ($request->has('email')) {
-                $user->email = $request->email;
+            if ($request->has('username')) {
+                $user->username = $request->username;
             }
             if ($request->has('password') && !empty($request->password)) {
                 $user->password = Hash::make($request->password);

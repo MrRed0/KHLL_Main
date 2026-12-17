@@ -12,8 +12,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
-        'name',
-        'email',
+        'username',
         'password',
         'role', // admin of user
     ];
@@ -23,9 +22,6 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
 
     // Check if user is admin
     public function isAdmin()

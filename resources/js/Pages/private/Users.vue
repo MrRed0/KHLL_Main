@@ -31,8 +31,7 @@
                         <thead class="users-table__header">
                         <tr>
                             <th class="users-table__th">ID</th>
-                            <th class="users-table__th">Naam</th>
-                            <th class="users-table__th">Email</th>
+                            <th class="users-table__th">Gebruikersnaam</th>
                             <th class="users-table__th">Rol</th>
                             <th class="users-table__th">Aangemaakt</th>
                             <th class="users-table__th users-table__th--actions">Acties</th>
@@ -41,8 +40,7 @@
                         <tbody class="users-table__body">
                         <tr v-for="user in users" :key="user.id" class="users-table__row">
                             <td class="users-table__td">{{ user.id }}</td>
-                            <td class="users-table__td">{{ user.name }}</td>
-                            <td class="users-table__td users-table__td--email">{{ user.email }}</td>
+                            <td class="users-table__td">{{ user.username }}</td>
                             <td class="users-table__td">
                                     <span class="role-badge" :class="getRoleBadgeClass(user.role)">
                                         {{ getRoleLabel(user.role) }}
@@ -82,11 +80,10 @@
                     <div v-else v-for="user in users" :key="user.id" class="user-card">
                         <div class="user-card__header">
                             <div class="user-card__avatar">
-                                <span class="user-card__avatar-initial">{{ getUserInitial(user.name) }}</span>
+                                <span class="user-card__avatar-initial">{{ getUserInitial(user.username) }}</span>
                             </div>
                             <div class="user-card__info">
-                                <h3 class="user-card__name">{{ user.name }}</h3>
-                                <p class="user-card__email">{{ user.email }}</p>
+                                <h3 class="user-card__name">{{ user.username }}</h3>
                             </div>
                             <div class="user-card__actions">
                                 <button @click="openEditModal(user)" class="action-btn action-btn--edit" title="Bewerken">
@@ -138,30 +135,17 @@
                     </div>
 
                     <form @submit.prevent="saveUser" class="modal-form">
-                        <!-- Naam veld -->
+                        <!-- Gebruikersnaam veld -->
                         <div class="form-group">
-                            <label class="form-group__label">Naam <span class="form-group__required">*</span></label>
+                            <label class="form-group__label">Gebruikersnaam <span class="form-group__required">*</span></label>
                             <input
-                                v-model="userForm.name"
+                                v-model="userForm.username"
                                 type="text"
                                 required
                                 class="form-group__input"
-                                :class="{ 'form-group__input--error': errors.name }"
+                                :class="{ 'form-group__input--error': errors.username }"
                             />
-                            <p v-if="errors.name" class="form-group__error">{{ errors.name[0] }}</p>
-                        </div>
-
-                        <!-- Email veld -->
-                        <div class="form-group">
-                            <label class="form-group__label">Email <span class="form-group__required">*</span></label>
-                            <input
-                                v-model="userForm.email"
-                                type="email"
-                                required
-                                class="form-group__input"
-                                :class="{ 'form-group__input--error': errors.email }"
-                            />
-                            <p v-if="errors.email" class="form-group__error">{{ errors.email[0] }}</p>
+                            <p v-if="errors.username" class="form-group__error">{{ errors.username[0] }}</p>
                         </div>
 
                         <!-- Wachtwoord veld -->
@@ -256,16 +240,14 @@ const generalError = ref('')
 
 /** Veld-specifieke errors */
 const errors = ref({
-    name: null,
-    email: null,
+    username: null,
     password: null,
     role: null
 })
 
 /** Formulier data voor gebruiker */
 const userForm = ref({
-    name: '',
-    email: '',
+    username: '',
     password: '',
     role: 'user'
 })
@@ -318,12 +300,11 @@ const getRoleBadgeClass = (role) => {
 /** Reset het formulier */
 const resetForm = () => {
     userForm.value = {
-        name: '',
-        email: '',
+        username: '',
         password: '',
         role: 'user'
     }
-    errors.value = { name: null, email: null, password: null, role: null }
+    errors.value = { username: null, password: null, role: null }
     generalError.value = ''
 }
 
@@ -348,12 +329,11 @@ const openEditModal = (user) => {
     isEditing.value = true
     selectedUser.value = user
     userForm.value = {
-        name: user.name,
-        email: user.email,
+        username: user.username,
         password: '',
         role: user.role
     }
-    errors.value = { name: null, email: null, password: null, role: null }
+    errors.value = { username: null, password: null, role: null }
     generalError.value = ''
     showModal.value = true
 }
@@ -376,12 +356,11 @@ const fetchUsers = async () => {
 const saveUser = async () => {
     isSaving.value = true
     generalError.value = ''
-    errors.value = { name: null, email: null, password: null, role: null }
+    errors.value = { username: null, password: null, role: null }
 
     try {
         const data = {
-            name: userForm.value.name,
-            email: userForm.value.email,
+            username: userForm.value.username,
             role: userForm.value.role
         }
 
