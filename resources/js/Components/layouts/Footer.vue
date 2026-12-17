@@ -114,7 +114,7 @@ const navLinks = computed(() => getMainLinks(t))
 const legalLinks = computed(() => getLegalLinks(t))
 
 // Footer copy with fallback
-const footerCopy = computed(() => `© 2024 KHLL`)
+const footerCopy = computed(() => t.value?.footer?.footerCopy)
 
 // Contact info computed properties
 const title = computed(() => t.value?.navigation?.title)
